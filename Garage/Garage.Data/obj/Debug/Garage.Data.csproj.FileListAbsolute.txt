@@ -1,0 +1,6 @@
+C:\Users\User\Desktop\Garage\Garage.Data\bin\Debug\Garage.Data.dll
+C:\Users\User\Desktop\Garage\Garage.Data\bin\Debug\Garage.Data.pdb
+C:\Users\User\Desktop\Garage\Garage.Data\obj\Debug\Garage.Data.csproj.AssemblyReference.cache
+C:\Users\User\Desktop\Garage\Garage.Data\obj\Debug\Garage.Data.csproj.CoreCompileInputs.cache
+C:\Users\User\Desktop\Garage\Garage.Data\obj\Debug\Garage.Data.dll
+C:\Users\User\Desktop\Garage\Garage.Data\obj\Debug\Garage.Data.pdb

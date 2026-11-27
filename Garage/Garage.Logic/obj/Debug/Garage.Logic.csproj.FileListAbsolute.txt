@@ -1,0 +1,9 @@
+C:\Users\User\Desktop\Garage\Garage.Logic\bin\Debug\Garage.Logic.dll
+C:\Users\User\Desktop\Garage\Garage.Logic\bin\Debug\Garage.Logic.pdb
+C:\Users\User\Desktop\Garage\Garage.Logic\bin\Debug\Garage.Data.dll
+C:\Users\User\Desktop\Garage\Garage.Logic\bin\Debug\Garage.Data.pdb
+C:\Users\User\Desktop\Garage\Garage.Logic\obj\Debug\Garage.Logic.csproj.AssemblyReference.cache
+C:\Users\User\Desktop\Garage\Garage.Logic\obj\Debug\Garage.Logic.csproj.CoreCompileInputs.cache
+C:\Users\User\Desktop\Garage\Garage.Logic\obj\Debug\Garage.Logic.csproj.CopyComplete
+C:\Users\User\Desktop\Garage\Garage.Logic\obj\Debug\Garage.Logic.dll
+C:\Users\User\Desktop\Garage\Garage.Logic\obj\Debug\Garage.Logic.pdb
