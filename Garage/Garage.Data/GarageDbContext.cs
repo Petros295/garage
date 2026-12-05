@@ -23,7 +23,7 @@ namespace Garage.Data
             if (_initialized) return;
             _initialized = true;
 
-            var rGuard = new Role { RoleId = 1, RoleName = "сторожКПП" };
+            var rGuard = new Role { RoleId = 1, RoleName = "дежурныйШлагбаума" };
             var rChair = new Role { RoleId = 2, RoleName = "председательГСК" };
             Roles.AddRange(new[] { rGuard, rChair });
 
@@ -39,22 +39,22 @@ namespace Garage.Data
                 new AppUser { UserId = 3, Login = "guard2", PasswordHash = "12345678", FullName = "Кузьмин Пётр Сергеевич", RoleId = 1, GuardId = 2, Role = rGuard, Guard = g2 }
             });
 
-            var ow1 = new Owner { OwnerId = 1, LastName = "Петросян", FirstName = "Павел", Patronymic = "Юрьевич", Phone = "+79184102233", BoxNumber = "41", Sector = "А", AreaSqm = 24.0m, JoinedDate = new DateTime(2023, 9, 1), IsActive = true };
-            var ow2 = new Owner { OwnerId = 2, LastName = "Иванов", FirstName = "Сергей", Patronymic = "Александрович", Phone = "+79185501122", BoxNumber = "12", Sector = "А", AreaSqm = 18.0m, JoinedDate = new DateTime(2022, 4, 12), IsActive = true };
-            var ow3 = new Owner { OwnerId = 3, LastName = "Коваленко", FirstName = "Дмитрий", Patronymic = "Викторович", Phone = "+79283344556", BoxNumber = "08", Sector = "А", AreaSqm = 18.0m, JoinedDate = new DateTime(2023, 2, 18), IsActive = true };
-            var ow4 = new Owner { OwnerId = 4, LastName = "Морозов", FirstName = "Алексей", Patronymic = "Николаевич", Phone = "+79189988776", BoxNumber = "105", Sector = "В", AreaSqm = 22.0m, JoinedDate = new DateTime(2021, 11, 5), IsActive = true };
-            var ow5 = new Owner { OwnerId = 5, LastName = "Белова", FirstName = "Ольга", Patronymic = "Игоревна", Phone = "+79612233445", BoxNumber = "64", Sector = "Б", AreaSqm = 18.0m, JoinedDate = new DateTime(2023, 6, 15), IsActive = true };
-            var ow6 = new Owner { OwnerId = 6, LastName = "Тарасов", FirstName = "Игорь", Patronymic = "Геннадьевич", Phone = "+79187766554", BoxNumber = "27", Sector = "А", AreaSqm = 18.0m, JoinedDate = new DateTime(2022, 8, 20), IsActive = true };
-            var ow7 = new Owner { OwnerId = 7, LastName = "Семёнов", FirstName = "Павел", Patronymic = "Игоревич", Phone = "+79094455667", BoxNumber = "83", Sector = "Б", AreaSqm = 18.0m, JoinedDate = new DateTime(2024, 1, 10), IsActive = true };
+            var ow1 = new Owner { OwnerId = 1, LastName = "Петросян", FirstName = "Павел", Patronymic = "Юрьевич", Phone = "+79184102233", JoinedDate = new DateTime(2023, 9, 1), IsActive = true };
+            var ow2 = new Owner { OwnerId = 2, LastName = "Иванов", FirstName = "Сергей", Patronymic = "Александрович", Phone = "+79185501122", JoinedDate = new DateTime(2022, 4, 12), IsActive = true };
+            var ow3 = new Owner { OwnerId = 3, LastName = "Коваленко", FirstName = "Дмитрий", Patronymic = "Викторович", Phone = "+79283344556", JoinedDate = new DateTime(2023, 2, 18), IsActive = true };
+            var ow4 = new Owner { OwnerId = 4, LastName = "Морозов", FirstName = "Алексей", Patronymic = "Николаевич", Phone = "+79189988776", JoinedDate = new DateTime(2021, 11, 5), IsActive = true };
+            var ow5 = new Owner { OwnerId = 5, LastName = "Белова", FirstName = "Ольга", Patronymic = "Игоревна", Phone = "+79612233445", JoinedDate = new DateTime(2023, 6, 15), IsActive = true };
+            var ow6 = new Owner { OwnerId = 6, LastName = "Тарасов", FirstName = "Игорь", Patronymic = "Геннадьевич", Phone = "+79187766554", JoinedDate = new DateTime(2022, 8, 20), IsActive = true };
+            var ow7 = new Owner { OwnerId = 7, LastName = "Семёнов", FirstName = "Павел", Patronymic = "Игоревич", Phone = "+79094455667", JoinedDate = new DateTime(2024, 1, 10), IsActive = true };
             Owners.AddRange(new[] { ow1, ow2, ow3, ow4, ow5, ow6, ow7 });
 
-            var c1 = new Car { CarId = 1, PlateNumber = "А814КВ193", OwnerId = 1, Owner = ow1, BrandName = "LADA", ModelName = "Vesta NG", ColorName = "белый", StatusName = "допущен", RegisteredAt = new DateTime(2024, 9, 10) };
-            var c2 = new Car { CarId = 2, PlateNumber = "К450МН93", OwnerId = 2, Owner = ow2, BrandName = "Toyota", ModelName = "Camry", ColorName = "чёрный", StatusName = "допущен", RegisteredAt = new DateTime(2023, 5, 20) };
-            var c3 = new Car { CarId = 3, PlateNumber = "М102ОР123", OwnerId = 3, Owner = ow3, BrandName = "Kia", ModelName = "Rio", ColorName = "серый", StatusName = "допущен", RegisteredAt = new DateTime(2023, 7, 14) };
-            var c4 = new Car { CarId = 4, PlateNumber = "Е777ХХ93", OwnerId = 4, Owner = ow4, BrandName = "BMW", ModelName = "X5", ColorName = "чёрный", StatusName = "допущен", RegisteredAt = new DateTime(2022, 11, 30) };
-            var c5 = new Car { CarId = 5, PlateNumber = "В309СТ193", OwnerId = 5, Owner = ow5, BrandName = "Hyundai", ModelName = "Creta", ColorName = "синий", StatusName = "допущен", RegisteredAt = new DateTime(2023, 8, 12) };
-            var c6 = new Car { CarId = 6, PlateNumber = "О518АА93", OwnerId = 6, Owner = ow6, BrandName = "Volkswagen", ModelName = "Polo", ColorName = "белый", StatusName = "допущен", RegisteredAt = new DateTime(2022, 10, 5) };
-            var c7 = new Car { CarId = 7, PlateNumber = "Р904ТУ93", OwnerId = 7, Owner = ow7, BrandName = "Ford", ModelName = "Focus", ColorName = "серебристый", StatusName = "запрещён", RegisteredAt = new DateTime(2024, 2, 1) };
+            var c1 = new Car { CarId = 1, PlateNumber = "А814КВ193", OwnerId = 1, Owner = ow1, BoxNumber = "41", Sector = "А", BrandName = "LADA", ModelName = "Vesta NG", ColorName = "белый", StatusName = "допущен", RegisteredAt = new DateTime(2024, 9, 10) };
+            var c2 = new Car { CarId = 2, PlateNumber = "К450МН93", OwnerId = 2, Owner = ow2, BoxNumber = "12", Sector = "А", BrandName = "Toyota", ModelName = "Camry", ColorName = "чёрный", StatusName = "допущен", RegisteredAt = new DateTime(2023, 5, 20) };
+            var c3 = new Car { CarId = 3, PlateNumber = "М102ОР123", OwnerId = 3, Owner = ow3, BoxNumber = "08", Sector = "А", BrandName = "Kia", ModelName = "Rio", ColorName = "серый", StatusName = "допущен", RegisteredAt = new DateTime(2023, 7, 14) };
+            var c4 = new Car { CarId = 4, PlateNumber = "Е777ХХ93", OwnerId = 4, Owner = ow4, BoxNumber = "105", Sector = "В", BrandName = "BMW", ModelName = "X5", ColorName = "чёрный", StatusName = "допущен", RegisteredAt = new DateTime(2022, 11, 30) };
+            var c5 = new Car { CarId = 5, PlateNumber = "В309СТ193", OwnerId = 5, Owner = ow5, BoxNumber = "64", Sector = "Б", BrandName = "Hyundai", ModelName = "Creta", ColorName = "синий", StatusName = "допущен", RegisteredAt = new DateTime(2023, 8, 12) };
+            var c6 = new Car { CarId = 6, PlateNumber = "О518АА93", OwnerId = 6, Owner = ow6, BoxNumber = "27", Sector = "А", BrandName = "Volkswagen", ModelName = "Polo", ColorName = "белый", StatusName = "допущен", RegisteredAt = new DateTime(2022, 10, 5) };
+            var c7 = new Car { CarId = 7, PlateNumber = "Р904ТУ93", OwnerId = 7, Owner = ow7, BoxNumber = "83", Sector = "Б", BrandName = "Ford", ModelName = "Focus", ColorName = "серебристый", StatusName = "запрещён", RegisteredAt = new DateTime(2024, 2, 1) };
             Cars.AddRange(new[] { c1, c2, c3, c4, c5, c6, c7 });
 
             var today = DateTime.Today;
@@ -77,8 +77,8 @@ namespace Garage.Data
 
             AuditLog.AddRange(new[]
             {
-                new AuditLogEntry { LogId = 1, UserName = "Петросян Павел Юрьевич", EntityName = "owners", ActionText = "Сохранён владелец Петросян П. Ю., бокс № 41", OccurredAt = now.AddHours(-3) },
-                new AuditLogEntry { LogId = 2, UserName = "Петросян Павел Юрьевич", EntityName = "cars", ActionText = "Сохранён автомобиль А814КВ193 (статус «допущен»)", OccurredAt = now.AddHours(-2) },
+                new AuditLogEntry { LogId = 1, UserName = "Петросян Павел Юрьевич", EntityName = "owners", ActionText = "Сохранён арендатор Петросян П. Ю.", OccurredAt = now.AddHours(-3) },
+                new AuditLogEntry { LogId = 2, UserName = "Петросян Павел Юрьевич", EntityName = "cars", ActionText = "Сохранён автомобиль А814КВ193 (бокс № 41, статус «допущен»)", OccurredAt = now.AddHours(-2) },
                 new AuditLogEntry { LogId = 3, UserName = "Соколов Виктор Иванович", EntityName = "shifts", ActionText = "Открыта дежурная смена № 14", OccurredAt = now.AddHours(-1) }
             });
         }

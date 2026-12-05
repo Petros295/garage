@@ -39,6 +39,7 @@ namespace Garage.Data
         public Guard Guard { get; set; }
     }
 
+    /// <summary>Арендатор (клиент ГСК).</summary>
     public class Owner
     {
         public int OwnerId { get; set; }
@@ -48,9 +49,6 @@ namespace Garage.Data
         public string Phone { get; set; }
         public DateTime JoinedDate { get; set; }
         public bool IsActive { get; set; }
-        public string BoxNumber { get; set; }
-        public string Sector { get; set; }
-        public decimal AreaSqm { get; set; }
 
         public string FullName
         {
@@ -63,6 +61,8 @@ namespace Garage.Data
         public int CarId { get; set; }
         public string PlateNumber { get; set; }
         public int OwnerId { get; set; }
+        public string BoxNumber { get; set; }
+        public string Sector { get; set; }
         public string BrandName { get; set; }
         public string ModelName { get; set; }
         public string ColorName { get; set; }

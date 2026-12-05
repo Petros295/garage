@@ -24,7 +24,7 @@ namespace Garage.Logic
 
             var openShift = GarageDbContext.Shifts.FirstOrDefault(s => s.StatusName == "открыта");
             if (openShift == null)
-                throw new BusinessException("Правило 2: на КПП не открыта дежурная смена! Откройте смену в разделе «Сторожа и смены».");
+                throw new BusinessException("Правило 2: на шлагбауме не открыта дежурная смена! Откройте смену в разделе «Сторожа и смены».");
 
             var car = GarageDbContext.Cars.FirstOrDefault(c => c.PlateNumber == plate);
             if (car == null)
@@ -33,7 +33,7 @@ namespace Garage.Logic
                 {
                     Allowed = false,
                     Title = "ПРОЕЗД ЗАПРЕЩЁН (ОТКАЗ — ПРАВИЛО 1)",
-                    Details = "Госномер: " + plate + "\r\nПричина отказа: автомобиль отсутствует в списке ГСК.\r\nДействие: шлагбаум КПП заблокирован."
+                    Details = "Госномер: " + plate + "\r\nПричина отказа: автомобиль отсутствует в списке ГСК.\r\nДействие: шлагбаум заблокирован."
                 };
             }
 
@@ -43,8 +43,8 @@ namespace Garage.Logic
                 {
                     Allowed = false,
                     Title = "ПРОЕЗД ЗАПРЕЩЁН (ОТКАЗ — ПРАВИЛО 1)",
-                    Details = string.Format("Госномер: {0} ({1} {2}, {3})\r\nВладелец: {4} (бокс № {5})\r\nПричина отказа: допуск автомобиля имеет статус «{6}».\r\nДействие: шлагбаум КПП заблокирован.",
-                        car.PlateNumber, car.BrandName, car.ModelName, car.ColorName, car.Owner.FullName, car.Owner.BoxNumber, car.StatusName)
+                    Details = string.Format("Госномер: {0} ({1} {2}, {3})\r\nАрендатор: {4} (бокс № {5})\r\nПричина отказа: допуск автомобиля имеет статус «{6}».\r\nДействие: шлагбаум заблокирован.",
+                        car.PlateNumber, car.BrandName, car.ModelName, car.ColorName, car.Owner != null ? car.Owner.FullName : "—", car.BoxNumber, car.StatusName)
                 };
             }
 
@@ -55,8 +55,8 @@ namespace Garage.Logic
                 {
                     Allowed = false,
                     Title = "ПРОЕЗД ЗАПРЕЩЁН (ОТКАЗ — ПРАВИЛО 3)",
-                    Details = string.Format("Госномер: {0} ({1} {2})\r\nВладелец: {3} (бокс № {4})\r\nПричина отказа: автомобиль уже числится на территории гаража с {5:dd.MM.yyyy HH:mm} (незакрытый въезд).",
-                        car.PlateNumber, car.BrandName, car.ModelName, car.Owner.FullName, car.Owner.BoxNumber, existingOpen.EntryTime)
+                    Details = string.Format("Госномер: {0} ({1} {2})\r\nАрендатор: {3} (бокс № {4})\r\nПричина отказа: автомобиль уже числится на территории гаража с {5:dd.MM.yyyy HH:mm} (незакрытый въезд).",
+                        car.PlateNumber, car.BrandName, car.ModelName, car.Owner.FullName, car.BoxNumber, existingOpen.EntryTime)
                 };
             }
 
@@ -78,8 +78,8 @@ namespace Garage.Logic
             {
                 Allowed = true,
                 Title = "ПРОЕЗД РАЗРЕШЁН (ВЪЕЗД)",
-                Details = string.Format("Госномер ТС: {0}\r\nАвтомобиль: {1} {2} ({3})\r\nВладелец: {4}\r\nГаражный бокс: № {5} (сектор {6})\r\nВремя въезда: {7:dd.MM.yyyy HH:mm:ss} (запись № {8})",
-                    car.PlateNumber, car.BrandName, car.ModelName, car.ColorName, car.Owner.FullName, car.Owner.BoxNumber, car.Owner.Sector, now, rec.RecordId)
+                Details = string.Format("Госномер ТС: {0}\r\nАвтомобиль: {1} {2} ({3})\r\nАрендатор: {4}\r\nГаражный бокс: № {5} (сектор {6})\r\nВремя въезда: {7:dd.MM.yyyy HH:mm:ss} (запись № {8})",
+                    car.PlateNumber, car.BrandName, car.ModelName, car.ColorName, car.Owner.FullName, car.BoxNumber, car.Sector, now, rec.RecordId)
             };
         }
 
@@ -91,7 +91,7 @@ namespace Garage.Logic
 
             var openShift = GarageDbContext.Shifts.FirstOrDefault(s => s.StatusName == "открыта");
             if (openShift == null)
-                throw new BusinessException("На КПП не открыта дежурная смена (правило 2).");
+                throw new BusinessException("На шлагбауме не открыта дежурная смена (правило 2).");
 
             var rec = GarageDbContext.JournalRecords.FirstOrDefault(r => r.Car.PlateNumber == plate && r.Status == "открыта");
             if (rec == null)
@@ -115,8 +115,8 @@ namespace Garage.Logic
             {
                 Allowed = true,
                 Title = "ВЫЕЗД РАЗРЕШЁН (ЗАПИСЬ ЗАКРЫТА)",
-                Details = string.Format("Госномер ТС: {0} ({1} {2})\r\nВладелец: {3} (бокс № {4})\r\nВремя въезда: {5:dd.MM.yyyy HH:mm}\r\nВремя выезда: {6:dd.MM.yyyy HH:mm}\r\nДлительность стоянки по формуле (1): Δt = {7} мин",
-                    rec.Car.PlateNumber, rec.Car.BrandName, rec.Car.ModelName, rec.Car.Owner.FullName, rec.Car.Owner.BoxNumber, rec.EntryTime, rec.ExitTime, dt)
+                Details = string.Format("Госномер ТС: {0} ({1} {2})\r\nАрендатор: {3} (бокс № {4})\r\nВремя въезда: {5:dd.MM.yyyy HH:mm}\r\nВремя выезда: {6:dd.MM.yyyy HH:mm}\r\nДлительность стоянки по формуле (1): Δt = {7} мин",
+                    rec.Car.PlateNumber, rec.Car.BrandName, rec.Car.ModelName, rec.Car.Owner.FullName, rec.Car.BoxNumber, rec.EntryTime, rec.ExitTime, dt)
             };
         }
     }
